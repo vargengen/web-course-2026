@@ -1,0 +1,136 @@
+:root {
+    --bg-page: #FAF5FF;
+    --bg-card: #FFFFFF;
+    --purple: #A78BFA;
+    --purple-dark: #7C3AED;
+    --income: #A7F3D0;
+    --income-dark: #10B981;
+    --expense: #FBCFE8;
+    --expense-dark: #EC4899;
+    --text: #3F3F46;
+    --text-light: #71717A;
+    --radius: 12px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: var(--bg-page);
+    color: var(--text);
+    padding: 30px 20px;
+    line-height: 1.6;
+}
+
+.app { max-width: 900px; margin: 0 auto; }
+h1 { text-align: center; color: var(--purple-dark); margin-bottom: 30px; }
+h2 { font-size: 1.2rem; color: var(--text); margin-bottom: 15px; }
+
+.summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 30px;
+}
+.summary-card {
+    background: var(--bg-card);
+    padding: 20px;
+    border-radius: var(--radius);
+    box-shadow: 0 4px 15px rgba(167, 139, 250, 0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+.summary-card .label { font-size: 0.85rem; color: var(--text-light); }
+.summary-card .value { font-size: 1.5rem; font-weight: 700; }
+.summary-card.income .value { color: var(--income-dark); }
+.summary-card.expense .value { color: var(--expense-dark); }
+.summary-card.balance .value { color: var(--purple-dark); }
+
+.form-section, .filters-section, .transactions-section {
+    background: var(--bg-card);
+    padding: 25px;
+    border-radius: var(--radius);
+    box-shadow: 0 4px 15px rgba(167, 139, 250, 0.1);
+    margin-bottom: 20px;
+}
+
+.transaction-form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+input, select, button {
+    font-family: inherit;
+    font-size: 0.95rem;
+    padding: 10px 15px;
+    border: 2px solid #E9D5FF;
+    border-radius: var(--radius);
+    outline: none;
+    transition: border-color 0.3s;
+}
+input:focus, select:focus { border-color: var(--purple); }
+
+button {
+    background: var(--purple);
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.3s, transform 0.2s;
+}
+button:hover { background: var(--purple-dark); transform: translateY(-2px); }
+.btn-secondary { background: transparent; color: var(--purple-dark); border: 2px solid var(--purple); }
+.btn-secondary:hover { background: var(--purple); color: white; }
+
+.filters { display: flex; flex-wrap: wrap; gap: 10px; }
+.filters > * { flex: 1; min-width: 130px; }
+
+.transactions-list { display: flex; flex-direction: column; gap: 10px; }
+.transaction-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 20px;
+    background: var(--bg-page);
+    border-radius: var(--radius);
+    border-left: 5px solid var(--purple);
+    transition: transform 0.2s;
+}
+.transaction-card:hover { transform: translateX(5px); }
+.transaction-card.income { border-left-color: var(--income-dark); }
+.transaction-card.expense { border-left-color: var(--expense-dark); }
+
+.transaction-info { flex: 1; display: flex; flex-direction: column; gap: 3px; }
+.transaction-category { font-weight: 700; }
+.transaction-date { font-size: 0.85rem; color: var(--text-light); }
+.transaction-comment { font-size: 0.85rem; color: var(--text-light); font-style: italic; }
+
+.transaction-amount { font-size: 1.2rem; font-weight: 700; }
+.transaction-card.income .transaction-amount { color: var(--income-dark); }
+.transaction-card.expense .transaction-amount { color: var(--expense-dark); }
+
+.transaction-actions { display: flex; gap: 8px; }
+.transaction-actions button { background: transparent; color: var(--text-light); padding: 5px 10px; font-size: 1.1rem; }
+.transaction-actions button:hover { color: var(--purple-dark); }
+
+.message {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 15px 30px;
+    background: #FEE2E2;
+    color: #991B1B;
+    border-radius: var(--radius);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    z-index: 1000;
+    font-weight: 600;
+    transition: opacity 0.3s;
+}
+.message.hidden { opacity: 0; pointer-events: none; }
+.message.success { background: var(--income); color: #065F46; }
+
+.empty { text-align: center; color: var(--text-light); font-style: italic; padding: 30px; }

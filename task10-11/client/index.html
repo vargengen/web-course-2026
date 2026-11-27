@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Финансовый трекер</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <header>
+            <h1>Финансовый трекер</h1>
+        </header>
+
+        <section class="summary" id="summary">
+            <div class="summary-card income">
+                <span class="label">Доходы</span>
+                <span class="value" id="total-income">0 $</span>
+            </div>
+            <div class="summary-card expense">
+                <span class="label">Расходы</span>
+                <span class="value" id="total-expense">0 $</span>
+            </div>
+            <div class="summary-card balance">
+                <span class="label">Баланс</span>
+                <span class="value" id="total-balance">0 $</span>
+            </div>
+        </section>
+
+        <section class="form-section">
+            <h2>Добавить операцию</h2>
+            <form id="transaction-form" class="transaction-form">
+                <input type="number" id="amount" placeholder="Сумма" step="0.01" required>
+                <select id="type" required>
+                    <option value="">Тип</option>
+                    <option value="income">Доход</option>
+                    <option value="expense">Расход</option>
+                </select>
+                <select id="category" required>
+                    <option value="">Категория</option>
+                </select>
+                <input type="date" id="date" required>
+                <input type="text" id="comment" placeholder="Комментарий (необязательно)">
+                <button type="submit">Добавить</button>
+            </form>
+            <button id="add-category-btn" class="btn-secondary">+ Новая категория</button>
+        </section>
+
+        <section class="filters-section">
+            <h2>Фильтры</h2>
+            <div class="filters">
+                <select id="filter-category">
+                    <option value="">Все категории</option>
+                </select>
+                <select id="filter-type">
+                    <option value="">Все типы</option>
+                    <option value="income">Доходы</option>
+                    <option value="expense">Расходы</option>
+                </select>
+                <input type="date" id="filter-from" title="С даты">
+                <input type="date" id="filter-to" title="По дату">
+                <button id="reset-filters" class="btn-secondary">Сбросить</button>
+            </div>
+        </section>
+
+        <section class="transactions-section">
+            <h2>Операции</h2>
+            <div id="transactions-list" class="transactions-list"></div>
+        </section>
+
+        <div id="message" class="message hidden"></div>
+    </div>
+
+    <script type="module" src="main.js"></script>
+</body>
+</html>
