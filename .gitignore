@@ -2,3 +2,5 @@
 .DS_Store
 dist/
 .env
+task10-11/server/database.sqlite
+task10-11/server/node_modules/
