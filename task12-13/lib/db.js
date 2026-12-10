@@ -1,12 +1,16 @@
 import Database from 'better-sqlite3';
 import path from 'path';
 
-// Глобальный кэш — чтобы не открывать соединение заново
-// (Next.js в dev-режиме может перезагружать модули)
 let db = global.db;
 
 if (!db) {
-    const dbPath = path.join(process.cwd(), 'database.sqlite');
+
+    const isVercel = process.env.VERCEL === '1';
+
+    const dbPath = isVercel 
+        ? '/tmp/database.sqlite' 
+        : path.join(process.cwd(), 'database.sqlite');
+
     db = new Database(dbPath);
 
     db.exec(`
@@ -36,6 +40,7 @@ if (!db) {
         console.log('✅ Стартовые категории добавлены');
     }
 
+    
     global.db = db;
 }
 
