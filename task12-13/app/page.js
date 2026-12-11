@@ -6,7 +6,6 @@ import Link from 'next/link';
 export default function HomePage() {
     const [transactions, setTransactions] = useState([]);
     const [categories, setCategories] = useState([]);
-    const [filters, setFilters] = useState({ category_id: '', type: '', from: '', to: '' });
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
@@ -14,16 +13,12 @@ export default function HomePage() {
     }, []);
 
     useEffect(() => {
-        setLoading(true);
-        const params = new URLSearchParams();
-        Object.entries(filters).forEach(([k, v]) => { if (v) params.append(k, v); });
-
-        fetch(`/api/transactions?${params}`)
+        fetch('/api/transactions')
             .then(res => res.json())
             .then(setTransactions)
             .catch(console.error)
             .finally(() => setLoading(false));
-    }, [filters]);
+    }, []);
 
     const income = transactions.filter(t => t.category_type === 'income').reduce((s, t) => s + t.amount, 0);
     const expense = transactions.filter(t => t.category_type === 'expense').reduce((s, t) => s + t.amount, 0);
@@ -31,7 +26,7 @@ export default function HomePage() {
     return (
         <div style={{ padding: '20px', fontFamily: 'sans-serif', maxWidth: '800px', margin: '0 auto' }}>
             <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
-                <h1>🌸 Zen-Money</h1>
+                <h1>Zen-Money</h1>
                 <Link href="/add" style={{ background: '#A78BFA', color: 'white', padding: '10px 20px', borderRadius: '8px', textDecoration: 'none' }}>
                     + Добавить операцию
                 </Link>
@@ -50,18 +45,6 @@ export default function HomePage() {
                     <div>Баланс</div>
                     <strong>{(income - expense).toFixed(2)} ₽</strong>
                 </div>
-            </div>
-
-            <div style={{ marginBottom: '20px', display: 'flex', gap: '10px' }}>
-                <select onChange={(e) => setFilters({...filters, category_id: e.target.value})} style={{ padding: '10px' }}>
-                    <option value="">Все категории</option>
-                    {categories.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
-                </select>
-                <select onChange={(e) => setFilters({...filters, type: e.target.value})} style={{ padding: '10px' }}>
-                    <option value="">Все типы</option>
-                    <option value="income">Доходы</option>
-                    <option value="expense">Расходы</option>
-                </select>
             </div>
 
             {loading ? <p>Загрузка...</p> : (
