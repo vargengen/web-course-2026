@@ -1,0 +1,43 @@
+<div class="app">
+    <h1>Angular Todo</h1>
+
+    <div class="todo-form">
+        <input
+            type="text"
+            [(ngModel)]="newTodoText"
+            (keyup.enter)="addTodo()"
+            placeholder="Введите задачу..."
+            maxlength="45"
+        />
+        <button (click)="addTodo()">Добавить</button>
+    </div>
+
+    <div class="filters">
+        <button [class.active]="filter === 'all'" (click)="setFilter('all')">Все</button>
+        <button [class.active]="filter === 'active'" (click)="setFilter('active')">Активные</button>
+        <button [class.active]="filter === 'completed'" (click)="setFilter('completed')">Завершённые</button>
+    </div>
+
+    <p class="stats">
+        Активных: {{ todoService.getActiveCount() }} ·
+        Выполнено: {{ todoService.getCompletedCount() }}
+    </p>
+
+    <ul class="todo-list">
+        @for (todo of filteredTodos; track todo.id) {
+            <li [class.completed]="todo.completed">
+                <input
+                    type="checkbox"
+                    [checked]="todo.completed"
+                    (change)="todoService.toggle(todo.id)"
+                />
+                <span>{{ todo.text }}</span>
+                <button class="delete" (click)="todoService.delete(todo.id)">✕</button>
+            </li>
+        }
+    </ul>
+
+    @if (filteredTodos.length === 0) {
+        <p class="empty">Задач нет</p>
+    }
+</div>
